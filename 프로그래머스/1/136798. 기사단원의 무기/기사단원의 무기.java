@@ -8,7 +8,7 @@ class Solution {
         HashMap<Integer, Integer> numberAndPowerMap = new HashMap<>();
 
         for (int n = 1; n <= number; n++) {
-            int sqrt = (int) Math.sqrt(n); // 100의 제곱근은 10
+            int sqrt = (int) Math.sqrt(n); // 제곱근 구하기
             for(int i = 1; i <= sqrt; i++){
                 if(n % i == 0 ){ // 약수 중 작은 수 저장
                         arr.add(i);
@@ -21,15 +21,13 @@ class Solution {
             arr = new ArrayList<>();
         }
 
-        Set<Integer> keys = numberAndPowerMap.keySet();
-        for (Integer key : keys) {
-            if (numberAndPowerMap.get(key) > limit) {
-                numberAndPowerMap.put(key, power);
-            }
-        }
         Collection<Integer> values = numberAndPowerMap.values();
 
+        
         for (Integer value : values) {
+            if (value > limit) {
+                value = power;
+            }
             answer = answer + value;
         }
 
